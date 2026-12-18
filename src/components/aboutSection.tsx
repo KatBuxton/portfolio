@@ -1,4 +1,6 @@
 import {useState} from "react";
+import aboutSrcSet from "../images/about.jpg?w=480;800;1200;1600;2000&format=jpg&quality=90&as=srcset";
+import aboutSrc from "../images/about.jpg?w=800&format=jpg&quality=90";
 
 interface AboutProps {
     id: string;
@@ -13,7 +15,7 @@ export const AboutSection = ({id}: AboutProps) => {
 
     return (
         <div id={id}
-             className="relative isolate -z-10 overflow-hidden bg-gradient-to-b from-indigo-100/20 pt-14">
+             className="relative isolate -z-10 overflow-hidden bg-linear-to-b from-indigo-100/20 pt-14">
             <div
                 className="absolute inset-y-0 right-1/2 -z-10 -mr-96 w-[200%] origin-top-right skew-x-[-30deg] bg-white shadow-xl shadow-indigo-600/10 ring-1 ring-indigo-50 sm:-mr-80 lg:-mr-96"
                 aria-hidden="true"
@@ -63,13 +65,18 @@ export const AboutSection = ({id}: AboutProps) => {
                         )}
                     </div>
                     <img
-                        src="https://user-images.githubusercontent.com/101291722/273225324-69d48b4b-26bb-4a14-abe0-4835ef93c062.jpg"
+                        src={aboutSrc}
+                        srcSet={aboutSrcSet}
+                        sizes="(min-width: 1280px) 600px, (min-width: 1024px) 460px, 100vw"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
                         alt=""
-                        className="mt-10 aspect-[6/5] w-full max-w-lg rounded-2xl object-cover sm:mt-16 lg:mt-0 lg:max-w-none xl:row-span-2 xl:row-end-2 xl:mt-36"
+                        className="mt-10 aspect-6/5 w-full max-w-lg rounded-2xl object-cover sm:mt-16 lg:mt-0 lg:max-w-none xl:row-span-2 xl:row-end-2 xl:mt-36"
                     />
                 </div>
             </div>
-            <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-white sm:h-32"/>
+            <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-t from-white sm:h-32"/>
         </div>
     )
 }

@@ -1,4 +1,21 @@
-const projects = [
+import type {Project} from "./types";
+import jendaSrcSet from "./images/jenda.jpg?w=480;800;1200;1600&format=webp&as=srcset";
+import jendaSrc from "./images/jenda.jpg?w=800&format=webp";
+import wakeOnLanSrcSet from "./images/wake-on-lan.jpg?w=480;800;1200;1600&format=webp&as=srcset";
+import wakeOnLanSrc from "./images/wake-on-lan.jpg?w=800&format=webp";
+import jwtExplorerSrcSet from "./images/jwt-explorer.jpg?w=480;800;1200;1600&format=webp&as=srcset";
+import jwtExplorerSrc from "./images/jwt-explorer.jpg?w=800&format=webp";
+import mealPlanSrcSet from "./images/meal-plan.jpg?w=480;800;1200;1600&format=webp&as=srcset";
+import mealPlanSrc from "./images/meal-plan.jpg?w=800&format=webp";
+import babyFriendlySrcSet from "./images/baby-friendly.png?w=480;800;960&format=webp&as=srcset";
+import babyFriendlySrc from "./images/baby-friendly.png?w=800&format=webp";
+import naturalCosmeticsSrcSet from "./images/natural-cosmetics.jpg?w=480;800;1200;1600&format=webp&as=srcset";
+import naturalCosmeticsSrc from "./images/natural-cosmetics.jpg?w=800&format=webp";
+
+// Local screenshots are 16:9 and generated in several widths at build time.
+const localImage = (src: string, srcSet: string) => ({src, srcSet, width: 800, height: 450});
+
+const projects: Project[] = [
   {
     "id": 1,
     "title": "Jenda @OKsystem",
@@ -12,7 +29,7 @@ const projects = [
     "libraries": "Tailwind CSS, React Hook Form, Yup",
     "what_i_learned": "This project has been the most enriching experience for me. It's my first time working with a large team of analysts, UX designers, and engineers. I've also learned to work with shared components and handle complex forms using React Hook Form.",
     "features": "Benefits application forms, Data handling, Form validation",
-    imageUrl: "https://github.com/KatBuxton/portfolio/assets/101291722/c550cac2-667a-4e96-8bf5-8db5dc60f32b",
+    image: localImage(jendaSrc, jendaSrcSet),
     "webUrl": "https://jenda.mpsv.cz/",
   },
   {
@@ -29,7 +46,7 @@ const projects = [
     "what_i_learned": "I learned the importance of using a good quality roadmap to track progress and plan next steps. I also gained insights into the value of user feedback and addressing personal biases in design. Working with mentors and tutors from Czechitas taught me to ask good questions and take inspiration from talented people.",
     "case_study": "https://www.canva.com/design/DAFDZTDKWKM/m9AnoXdW4gfAEw-pdGOidA/view?utm_content=DAFDZTDKWKM&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink",
     "repo": "https://github.com/KatBuxton/Babyfriendly",
-    imageUrl:"https://user-images.githubusercontent.com/101291722/173179935-6d8ebfd4-ff95-4ec8-b6c6-3eae1b67faac.png",
+    image: localImage(babyFriendlySrc, babyFriendlySrcSet),
     webUrl: "https://www.baby-friendly.cz"
   },
   {
@@ -46,7 +63,7 @@ const projects = [
     "libraries": "Tailwind CSS, Zustand, Day.js, Yup, Formik, React Hook Form, React Helmet",
     "what_i_learned": "I learned a lot while working on this project, including using Tailwind, Zustand, and many other libraries. I also faced the challenge of working with backend API calls and managing state with Zustand.",
     "features": "Remote computer wake-up",
-    imageUrl:"https://github.com/KatBuxton/portfolio/assets/101291722/95985d42-7f1f-48c1-8c17-905f75ce7ec2",
+    image: localImage(wakeOnLanSrc, wakeOnLanSrcSet),
   },
   {
     "id": 4,
@@ -61,7 +78,7 @@ const projects = [
     "libraries": "Tailwind CSS, React Hook Form, Radix, Toastify",
     "what_i_learned": "The challenge of this project was its changing scope, which taught me flexibility and adaptability. I also had the opportunity to practice using React Hook Form and creating complex user-filtering components.",
     "features": "JWT generation and decoding, User filtering",
-    imageUrl: "https://github.com/KatBuxton/portfolio/assets/101291722/d0a4a9d1-c896-4952-9395-fe2566dbc6a7",
+    image: localImage(jwtExplorerSrc, jwtExplorerSrcSet),
   },
   {
     "id": 5,
@@ -77,7 +94,7 @@ const projects = [
     "what_i_learned": "I worked on this project mostly independently, which taught me to use online resources effectively and find alternative solutions. It was also my first project using Context for state management.",
     "features": "Filtering by product category, Add to cart, Place an order",
     repo: "https://github.com/KatBuxton/prirodni-kosmetika",
-    imageUrl:"https://user-images.githubusercontent.com/101291722/273207000-631d6bca-1c38-4b91-8559-46aa87413e4c.jpg",
+    image: localImage(naturalCosmeticsSrc, naturalCosmeticsSrcSet),
     webUrl: "https://sabinky-obchod.netlify.app/"
   },
 
@@ -92,10 +109,10 @@ const projects = [
     "tools": "IntelliJ IDEA, Github, Figma",
     "technologies": "React.js, TypeScript, JavaScript, CSS",
     "libraries": "Tailwind CSS",
-    "what_i_learned": "I learned the importance of image optimiastion and using responsive images for performance and accessibility. This project also allowed me to apply my knowledge of front-end development to solve real-life challenges. Although still in progress, this app is already used in our household every day, saving us some valuable time and mental capacity.",
+    "what_i_learned": "I learned the importance of image optimisation and using responsive images for performance and accessibility. This project also allowed me to apply my knowledge of front-end development to solve real-life challenges. Although still in progress, this app is already used in our household every day, saving us some valuable time and mental capacity.",
     "features": "Recipe display, Meal planning, Ingredient shopping list",
     repo:"https://github.com/KatBuxton/standardised-meal-plan",
-    imageUrl:"https://github.com/KatBuxton/portfolio/assets/101291722/bd2ba479-d5c3-47d2-9386-640daa57b51c",
+    image: localImage(mealPlanSrc, mealPlanSrcSet),
     webUrl: "https://standardised-meal-plan.netlify.app/",
   },
 
