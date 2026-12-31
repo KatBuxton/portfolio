@@ -52,7 +52,7 @@ const ProjectDetailPage = () => {
                 <Logo />
             </div>
             <div className="mx-auto max-w-3xl mt-2 px-6 pb-16 text-base leading-7 text-gray-300 lg:px-8">
-                <p className="text-base font-semibold leading-7 text-indigo-600">{project.duration}</p>
+                <p className="text-base font-semibold leading-7 text-indigo-600">{project.duration} · {project.my_role}</p>
                 <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-200 sm:text-4xl">{project.title}</h1>
                 <p className="mt-6 text-xl leading-8">
                     {project.short_description}

@@ -28,20 +28,21 @@ export const AboutSection = ({id, expanded: isReadMoreVisible, onToggle: toggleR
                     </h1>
                     <div className="mt-6 max-w-xl lg:mt-0 xl:col-end-1 xl:row-start-1">
                         <p className="text-lg leading-8 text-gray-600">
-                            I am a <strong>front-end developer</strong> with a passion for optimising digital
-                            experiences. My tech journey began in e-commerce and online marketing, where I gained valuable insights into the digital landscape. Through running and analysing hundreds of A/B tests, I have developed an excellent sense for identifying opportunities for improvement (both user experience and sales performance).
+                            I am a <strong>front-end developer</strong> who builds with users and business goals in mind. My journey started in marketing and e-commerce, where I owned revenue streams of more than $10M and ran and evaluated 100+ A/B tests. That taught me to ask what each screen is meant to achieve, and whether it really works for the people using it.
                         </p>
                         <br/>
                         {isReadMoreVisible && (
                             <>
                                 <p className="text-m leading-8 text-gray-600">
-                                    In 2021, I took a significant leap outside my comfort zone to specialise in the areas that truly captivate me: UX and frontend development. I possess a relentless appetite for learning, regardless of the industry. I'm adaptable, dependable, and a quick student. My voyage into frontend development was originally fueled by a personal project—an idea for a website mapping baby-friendly places. This drive led me to enrol in a rigorous three-month course, marking my entry into the world of IT.
+                                    In 2021, curiosity about how those screens are made led me into UX and front-end development: first the Google UX Design Certificate, then the Czechitas front-end academy. What got me started was a problem I wanted to solve: helping parents find baby-friendly places. Today I build software that hundreds of thousands of people rely on to apply for social benefits.
                                 </p>
                                 <br/>
                                 <p className="text-m leading-8 text-gray-600">
-                                    Beyond my development skills, I have a deep interest in web accessibility and both qualitative and quantitative research. Ensuring websites are inclusive and user-friendly for all is a priority for me. Experience in A/B testing allows me to refine and optimise digital experiences, ensuring they meet and exceed user expectations.
+                                    I care about accessibility and value both qualitative and quantitative research. I’m passionate about optimising everyday experiences, and I aim to build things that are easy for everyone to use.
                                 </p>
-                                <ButtonLink href="https://www.canva.com/design/DAF1jUc6tx4/wE8ohbwSQ8vKz15S5gZz2w/view?utm_content=DAF1jUc6tx4&utm_campaign=designshare&utm_medium=link&utm_source=editor" className="my-4">
+                                <ButtonLink
+                                    href="https://www.canva.com/design/DAF1jUc6tx4/wE8ohbwSQ8vKz15S5gZz2w/view?utm_content=DAF1jUc6tx4&utm_campaign=designshare&utm_medium=link&utm_source=editor"
+                                    className="my-4">
                                     👀 Check my CV
                                 </ButtonLink>
                             </>
