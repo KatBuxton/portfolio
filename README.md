@@ -6,7 +6,7 @@ A single-page app built with React, TypeScript, Vite and Tailwind CSS. It has a 
 
 ## Getting started
 
-Requires Node 20.19+ or 22.12+.
+Requires Node 22.12+ (or 24+). `.nvmrc` pins Node 22.
 
 ```bash
 npm install
@@ -53,6 +53,7 @@ text in the built files. To change it, run `printf 'new@address.com' | base64` a
 ## Deployment
 
 Hosted on Netlify. `public/_redirects` sends every URL to `index.html` so direct links and refreshes on
-`/project/<slug>` work. Build command: `npm run build`, publish directory: `dist`.
+`/project/<slug>` work. Build command: `npm run build`, publish directory: `dist`. Netlify reads the Node version from `.nvmrc`
+(a `NODE_VERSION` environment variable in Netlify would override it).
 
 Social link previews use `public/og-image.png` (1200×630) and the tags in `index.html`.

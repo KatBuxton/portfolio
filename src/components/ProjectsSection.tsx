@@ -17,8 +17,7 @@ export const ProjectsSection = ({id}: ProjectsProps) => {
                     <div className="mx-auto max-w-2xl text-center">
                         <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Projects</h2>
                         <p className="mt-2 text-lg leading-8 text-gray-300">
-                            An overview of projects I worked on, what technologies were used and what I've learned while
-                            working on them. </p>
+                            What I've built, who it is for and what it is meant to achieve. </p>
                     </div>
                     <div
                         className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
