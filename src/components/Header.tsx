@@ -1,8 +1,7 @@
 import React, {useState} from "react";
 import {Bars3Icon, XMarkIcon} from "@heroicons/react/24/outline";
 import {Dialog} from "@headlessui/react";
-import {Link} from "react-router-dom";
-import {Logo} from "./UI/logo";
+import {Logo} from "./UI/Logo";
 interface HeaderLink {
     name: string;
     href: string;
@@ -23,10 +22,16 @@ const smoothScroll = (targetId: string) => {
         });
     }
 };
-export const Header = () => {
+interface HeaderProps {
+    /** Called when "About Me" is clicked, so the page can expand the About text. */
+    onAboutClick?: () => void;
+}
+
+export const Header = ({onAboutClick}: HeaderProps) => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
         e.preventDefault();
+        if (href === '#about') onAboutClick?.();
         smoothScroll(href);
     };
 
@@ -48,15 +53,15 @@ export const Header = () => {
                 </div>
                 <div className="hidden lg:flex lg:gap-x-12">
                     {header.map((item) => (
-                        <Link
+                        <a
                             key={item.name}
-                            to={item.href}
+                            href={item.href}
                             onClick={(e) => {
                                 handleSmoothScroll(e, item.href);
                             }}
                             className="text-sm font-semibold leading-6 text-gray-900">
                             {item.name}
-                        </Link>
+                        </a>
                     ))}
                 </div>
             </nav>
@@ -78,9 +83,9 @@ export const Header = () => {
                         <div className="-my-6 divide-y divide-gray-500/10">
                             <div className="space-y-2 py-6">
                                 {header.map((item) => (
-                                    <Link
+                                    <a
                                         key={item.name}
-                                        to={item.href}
+                                        href={item.href}
                                         onClick={(e) => {
                                             handleSmoothScroll(e, item.href);
                                             setMobileMenuOpen(false)
@@ -88,7 +93,7 @@ export const Header = () => {
                                         className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                                     >
                                         {item.name}
-                                    </Link>
+                                    </a>
                                 ))}
                             </div>
                         </div>

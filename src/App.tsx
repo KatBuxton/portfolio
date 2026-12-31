@@ -1,19 +1,18 @@
-import {AboutSection} from "./components/aboutSection";
-import {ProjectsSection} from "./components/projectsSection";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
-import {Homepage} from "./components/homepage";
-import ProjectDetailPage from "./components/projectDetailPage";
+import {Homepage} from "./components/Homepage";
+import ProjectDetailPage from "./components/ProjectDetailPage";
+import {NotFoundPage} from "./components/NotFoundPage";
+import {ScrollToHash} from "./components/ScrollToHash";
 
 export default function App() {
-
-  return(
+  return (
       <BrowserRouter>
-              <Routes>
-                  <Route path="/" element={<Homepage />}/>
-                  <Route path="/about" element={<AboutSection id="about"/>}/>
-                  <Route path="/projects" element={<ProjectsSection id="projects"/>}/>
-                  <Route path="/project/:projectId" element={<ProjectDetailPage />}/>
-              </Routes>
-          </BrowserRouter>
+          <ScrollToHash />
+          <Routes>
+              <Route path="/" element={<Homepage />}/>
+              <Route path="/project/:slug" element={<ProjectDetailPage />}/>
+              <Route path="*" element={<NotFoundPage />}/>
+          </Routes>
+      </BrowserRouter>
   )
 }

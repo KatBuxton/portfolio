@@ -1,4 +1,6 @@
 export const Footer = () => {
+    const year = new Date().getFullYear();
+
     return (
         <footer className="bg-white">
             <div className="mx-auto max-w-7xl px-6 pb-12 lg:px-8">
@@ -7,7 +9,7 @@ export const Footer = () => {
                     "Debugging: Being the detective in a crime movie where you are also the murderer"
                 </p>
                 <p className="text-center text-s leading-5 text-gray-500 mt-8">
-                    &copy; 2023 Katerina Buxton
+                    &copy; {year} Katerina Buxton
                 </p>
                 </div>
             </div>
